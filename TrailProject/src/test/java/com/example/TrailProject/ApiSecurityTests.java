@@ -24,13 +24,19 @@ class ApiSecurityTests {
     @Test
     void exposesPublicOpenApiWithoutAuthentication() throws Exception {
         mvc.perform(get("/v3/api-docs")).andExpect(status().isOk())
-            .andExpect(jsonPath("$.paths['/api/products'].get").exists())
-            .andExpect(jsonPath("$.paths['/api/products'].post").exists())
-            .andExpect(jsonPath("$.paths['/api/products/{id}'].get").exists())
-            .andExpect(jsonPath("$.paths['/api/products/{id}'].put").exists())
-            .andExpect(jsonPath("$.paths['/api/products/{id}'].delete").exists())
-            .andExpect(jsonPath("$.components.securitySchemes").doesNotExist());
-        mvc.perform(get("/api/products")).andExpect(status().isOk());
+            .andExpect(jsonPath("$.paths['/api/product'].get").exists())
+            .andExpect(jsonPath("$.paths['/api/product'].post").exists())
+            .andExpect(jsonPath("$.paths['/api/product/{id}'].get").exists())
+            .andExpect(jsonPath("$.paths['/api/product/{id}'].put").exists())
+            .andExpect(jsonPath("$.paths['/api/product/{id}'].delete").exists())
+            .andExpect(jsonPath("$.components.securitySchemes").doesNotExist())
+            .andExpect(jsonPath("$.paths['/addproduct']").doesNotExist())
+            .andExpect(jsonPath("$.paths['/fetchall']").doesNotExist())
+            .andExpect(jsonPath("$.paths['/modifyproduct/{id}']").doesNotExist())
+            .andExpect(jsonPath("$.paths['/deleteProduct/{id}']").doesNotExist())
+            .andExpect(jsonPath("$.paths['/fetch']").doesNotExist())
+            .andExpect(jsonPath("$.paths['/']").doesNotExist());
+        mvc.perform(get("/api/product")).andExpect(status().isOk());
         mvc.perform(get("/fetch")).andExpect(status().isOk());
     }
 }
