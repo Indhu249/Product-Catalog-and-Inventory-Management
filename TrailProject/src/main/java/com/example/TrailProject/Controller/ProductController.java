@@ -2,14 +2,11 @@ package com.example.TrailProject.Controller;
 
 import com.example.TrailProject.Entity.Product;
 import com.example.TrailProject.Service.ProductService;
-import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -21,23 +18,6 @@ public class ProductController {
 
     public ProductController(ProductService service) {
         this.service = service;
-    }
-
-    // Redirect the application root to Swagger UI; keep this utility route out of API docs.
-    @Hidden
-    @GetMapping("/")
-    public ResponseEntity<Void> home() {
-        return ResponseEntity.status(HttpStatus.FOUND)
-                .location(URI.create("/swagger-ui/index.html"))
-                .build();
-    }
-
-    // Used by the hosting platform as a lightweight health/message endpoint.
-    // Keep it available without displaying it as a product API operation in Swagger.
-    @Hidden
-    @GetMapping("/fetch")
-    public String welcome() {
-        return "Hello from Springboot application";
     }
 
     @PostMapping
