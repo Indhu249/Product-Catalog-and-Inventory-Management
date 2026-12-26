@@ -173,24 +173,13 @@ https://product-catalog-api-p8ye.onrender.com
 
 | Method | Endpoint | Description | Success Status |
 |---|---|---|---|
-| POST | `/api/products` | Create a product | 201 Created |
-| GET | `/api/products` | Retrieve all products | 200 OK |
-| GET | `/api/products/{id}` | Retrieve a product by ID | 200 OK |
-| PUT | `/api/products/{id}` | Update a product | 200 OK |
-| DELETE | `/api/products/{id}` | Delete a product | 204 No Content |
+| POST | `/api/product` | Create a product | 201 Created |
+| GET | `/api/product` | Retrieve all products | 200 OK |
+| GET | `/api/product/{id}` | Retrieve a product by ID | 200 OK |
+| PUT | `/api/product/{id}` | Update a product | 200 OK |
+| DELETE | `/api/product/{id}` | Delete a product | 204 No Content |
 
-### 3. Legacy API Endpoints
-
-The application also retains the following legacy endpoint mappings:
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/addproduct` | Create a product |
-| GET | `/fetchall` | Retrieve all products |
-| PUT | `/modifyproduct/{id}` | Update a product |
-| DELETE | `/deleteProduct/{id}` | Delete a product |
-
-The `/api/products` endpoints are the recommended API paths for new integrations.
+Only the canonical `/api/product` endpoints are exposed for product operations. The old aliases (`/addproduct`, `/fetchall`, `/modifyproduct/{id}`, and `/deleteProduct/{id}`) have been removed to avoid duplicate operations in Swagger.
 
 ## Request Examples
 
@@ -199,7 +188,7 @@ The `/api/products` endpoints are the recommended API paths for new integrations
 **POST**
 
 ```text
-/api/products
+/api/product
 ```
 
 Request body:
@@ -219,7 +208,7 @@ Expected success status: `201 Created`
 **GET**
 
 ```text
-/api/products
+/api/product
 ```
 
 Returns the available product records.
@@ -229,7 +218,7 @@ Returns the available product records.
 **GET**
 
 ```text
-/api/products/1
+/api/product/1
 ```
 
 Returns the product associated with ID `1`.
@@ -239,7 +228,7 @@ Returns the product associated with ID `1`.
 **PUT**
 
 ```text
-/api/products/1
+/api/product/1
 ```
 
 Request body:
@@ -259,7 +248,7 @@ Expected success status: `200 OK`
 **DELETE**
 
 ```text
-/api/products/1
+/api/product/1
 ```
 
 Expected success status: `204 No Content`
